@@ -1,5 +1,11 @@
 # Changelog
 
+## Drafting 1.3.0
+
+Documentation only (no format change; spec stays 3.2.0).
+
+- `drafting/DRAFTING.md` 1.3.0: adds three optional identity rows to group 4 (Expression) of the field table — `identity.prism.personality.characterBrief`, `identity.prism.selfImage.{identityStatement, feelingDescriptors}`, and `identity.prism.physique.{permitted, posture, referenceURL}`.
+
 ## 3.2.0
 
 Minor. 3.0.0 and 3.1.0 documents stay valid. See `migrations/3.1.0-to-3.2.0.md`.
