@@ -1,12 +1,13 @@
 ---
 id: drafting-protocol
-version: 1.2.0
+version: 1.3.0
 status: active
 created: 2026-10-12
-modified: 2026-10-14
+modified: 2026-11-27
 changes:
   - added: drafting-order-meaning-first
   - modified: spec-3-2-0
+  - added: expression-identity-rows
 derives_from:
   - file: elicitation-protocol.md
     component: "agent-run-drafting"
@@ -88,6 +89,9 @@ Ask one short question at a time, only about what the material does not answer. 
 | **4. Expression** | | |
 | What it should feel like | The meanings it should carry; the emotional register | `narrative.semiotic.connotative.meaningClusters`, `emotionalRegister` (both required) |
 | Who it talks to | The customer it depicts; how formal and how warm it is | `identity.prism.reflection`, `identity.prism.relationship.{formality, warmth}` (0–10, `SPEC.md` §8.6) |
+| Its character | The brand as a person, in a sentence or two: how it behaves, what dealing with it is like | `identity.prism.personality.characterBrief` |
+| How it sees itself | How the brand sees itself, in its own words; a few words for how it feels | `identity.prism.selfImage.{identityStatement, feelingDescriptors}` |
+| How it looks | What its visual and physical presence may be; how it carries itself; reference links | `identity.prism.physique.{permitted, posture, referenceURL}` |
 | How it sounds | Tones to use; vocabulary level; humour; devices it allows | `voice.approvedTones` (at least one), `voice.base.{vocabularyLevel, humourStyle, permittedDevices}` |
 | How its story is told | How its story is evolving; editorial habits | `narrative.mythEvolution`, `narrative.editorial` |
 | Money | How it talks about price, offers and discounts | `commercial.pricing`, `commercial.offers` |
@@ -141,7 +145,7 @@ Take the definition from the person's material or answers, never from a dictiona
 - Visibility: `private` for `commercial.*` and `governance.*` topics, `public` otherwise.
 - Always `"provenance": "inherited", "affirmed": false` (section 2, rule 3), except a rule the person dictated word for word, which is `"provenance": "authored", "affirmed": false`.
 
-**4. Expression.** How it should feel, who it talks to, how it sounds, how its story is told, how it talks about money (table, group 4). No example lines (section 2, rule 2).
+**4. Expression.** How it should feel, who it talks to, its character, how it sees itself and how it looks, how it sounds, how its story is told, how it talks about money (table, group 4). Character, self-image and look are optional: ask only when the material doesn't answer, and any "never" about them is a rule (group 3). No example lines (section 2, rule 2).
 
 **5. Scope.** The surfaces that matter and how the voice shifts on each; the hard moments it responds to (table, group 5).
 
@@ -150,7 +154,7 @@ Take the definition from the person's material or answers, never from a dictiona
 ```json
 "draft_provenance": {
   "method": "document_import",
-  "instrument_version": "ramoira-drafting-1.2.0",
+  "instrument_version": "ramoira-drafting-1.3.0",
   "intake": { "name": "…", "category": "…", "description": "…", "source_documents": ["file:README.md", "https://…"] },
   "participants": [ { "participant_id": "p_owner", "role": "brand_owner" } ],
   "fields": { "/narrative/myth/mythStatement": "authored", "/voice/contextVariants": "inherited", "/narrative/semiotic/denotative/specifications": "unfilled" }
